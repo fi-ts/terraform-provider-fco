@@ -15,6 +15,11 @@ import (
 	client "github.com/fi-ts/api/go/client"
 	"github.com/fi-ts/terraform-provider-fco/internal/pcvm"
 	"github.com/fi-ts/terraform-provider-fco/internal/project"
+	managedvmdomains "github.com/fi-ts/terraform-provider-fco/internal/managed_vm/lookups/domains"
+	managedvmldap "github.com/fi-ts/terraform-provider-fco/internal/managed_vm/lookups/ldap_directories"
+	managedvmlocations "github.com/fi-ts/terraform-provider-fco/internal/managed_vm/lookups/locations"
+	managedvmos "github.com/fi-ts/terraform-provider-fco/internal/managed_vm/lookups/operating_systems"
+	managedvmvlans "github.com/fi-ts/terraform-provider-fco/internal/managed_vm/lookups/vlans"
 	"github.com/fi-ts/terraform-provider-fco/internal/session"
 	"github.com/fi-ts/terraform-provider-fco/internal/shared"
 )
@@ -159,6 +164,11 @@ func (p *FCOProvider) DataSources(_ context.Context) []func() datasource.DataSou
 		project.NewProjectsDataSource,
 		pcvm.NewPublicCloudVMDataSource,
 		pcvm.NewPublicCloudVMsDataSource,
+		managedvmos.NewOperatingSystemsDataSource,
+		managedvmlocations.NewLocationsDataSource,
+		managedvmdomains.NewDomainsDataSource,
+		managedvmldap.NewLDAPDirectoriesDataSource,
+		managedvmvlans.NewVLANsDataSource,
 	}
 }
 
