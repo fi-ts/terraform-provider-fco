@@ -13,6 +13,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	client "github.com/fi-ts/api/go/client"
+	mvmdomains "github.com/fi-ts/terraform-provider-fco/internal/mvm/lookups/domains"
+	mvmldap "github.com/fi-ts/terraform-provider-fco/internal/mvm/lookups/ldap_directories"
+	mvmlocations "github.com/fi-ts/terraform-provider-fco/internal/mvm/lookups/locations"
+	mvmos "github.com/fi-ts/terraform-provider-fco/internal/mvm/lookups/operating_systems"
+	mvmvlans "github.com/fi-ts/terraform-provider-fco/internal/mvm/lookups/vlans"
 	"github.com/fi-ts/terraform-provider-fco/internal/pcvm"
 	"github.com/fi-ts/terraform-provider-fco/internal/project"
 	"github.com/fi-ts/terraform-provider-fco/internal/session"
@@ -159,6 +164,11 @@ func (p *FCOProvider) DataSources(_ context.Context) []func() datasource.DataSou
 		project.NewProjectsDataSource,
 		pcvm.NewPublicCloudVMDataSource,
 		pcvm.NewPublicCloudVMsDataSource,
+		mvmos.NewOperatingSystemsDataSource,
+		mvmlocations.NewLocationsDataSource,
+		mvmdomains.NewDomainsDataSource,
+		mvmldap.NewLDAPDirectoriesDataSource,
+		mvmvlans.NewVLANsDataSource,
 	}
 }
 
