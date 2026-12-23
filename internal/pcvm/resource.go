@@ -8,7 +8,6 @@ import (
 
 	"connectrpc.com/connect"
 	pcvmv1 "github.com/fi-ts/api/go/fits/api/pcvm/v1"
-	apiv1 "github.com/fi-ts/api/go/fits/api/v1"
 	"github.com/fi-ts/terraform-provider-fco/internal/session"
 	"github.com/fi-ts/terraform-provider-fco/internal/shared"
 	"github.com/hashicorp/terraform-plugin-framework-timeouts/resource/timeouts"
@@ -56,8 +55,7 @@ func (*PublicCloudVMResource) Schema(ctx context.Context, _ resource.SchemaReque
 		MarkdownDescription: "Manages a public cloud VM on the fits.cloud platform.\n\n" +
 			"Only `name` and `size` can be changed after creation. `size` can only be upgraded " +
 			"(the new size must be greater than or equal to the current size); downgrades are rejected.\n\n" +
-			"The `updated_at` attribute is managed automatically by the provider and is used for " +
-			"optimistic locking (CLIENT strategy). Can be imported as `<project_uuid>/<uuid>`.",
+			"Can be imported as `<project_uuid>/<uuid>`.",
 		Attributes: publicCloudVMResourceAttributes(),
 		Blocks: map[string]schema.Block{
 			"timeouts": timeouts.Block(ctx, timeouts.Opts{Create: true, Update: true}),
@@ -184,22 +182,9 @@ func (r *PublicCloudVMResource) Update(ctx context.Context, req resource.UpdateR
 		return
 	}
 
-	updateMeta, err := shared.ParseUpdatedAt(state.UpdatedAt.ValueString())
-	if err != nil {
-		resp.Diagnostics.AddError(
-			"Missing updated_at",
-			"Unable to update the public cloud VM: "+err.Error()+". Re-run `terraform plan` to refresh the state.",
-		)
-		return
-	}
-
 	reqMsg := &pcvmv1.PublicCloudVMServiceUpdateRequest{
 		Uuid:        state.UUID.ValueString(),
 		ProjectUuid: state.ProjectUUID.ValueString(),
-		UpdateMeta: &apiv1.UpdateMeta{
-			UpdatedAt:       updateMeta,
-			LockingStrategy: apiv1.OptimisticLockingStrategy_OPTIMISTIC_LOCKING_STRATEGY_CLIENT,
-		},
 	}
 
 	// Only `name`, `size` and `labels` are mutable.
@@ -236,19 +221,12 @@ func (r *PublicCloudVMResource) Update(ctx context.Context, req resource.UpdateR
 
 	updated, err := r.session.Client.Apipcvmv1().PublicCloudVM().Update(ctx, reqMsg)
 	if err != nil {
-		if connect.CodeOf(err) == connect.CodeFailedPrecondition {
-			resp.Diagnostics.AddError(
-				"Public cloud VM was modified externally",
-				"VM was modified externally (stale updated_at). Re-run terraform plan to pick up the new state.",
-			)
-			return
-		}
 		resp.Diagnostics.AddError("Failed to update public cloud VM", err.Error())
 		return
 	}
 
-	// Persist the updated VM right away (fresh updated_at for optimistic
-	// locking) so state stays correct even if waiting fails.
+	// Persist the updated VM right away so state stays correct even if
+	// waiting fails.
 	resp.Diagnostics.Append(resp.State.Set(ctx, publicCloudVMResourceModel{
 		publicCloudVMModel: publicCloudVMFromAPI(updated.Vm),
 		Timeouts:           plan.Timeouts,
