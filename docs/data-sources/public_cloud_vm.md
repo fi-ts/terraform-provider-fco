@@ -35,7 +35,7 @@ data "fco_public_cloud_vm" "by_uuid" {
 - `size` (String) The size of the public cloud VM.
 - `status` (Attributes) The status of the public cloud VM. (see [below for nested schema](#nestedatt--status))
 - `tenant` (String) The tenant the public cloud VM belongs to.
-- `updated_at` (String) Server-side last-modified timestamp (RFC 3339). Managed automatically for optimistic locking.
+- `updated_at` (String) Server-side last-modified timestamp (RFC 3339).
 
 <a id="nestedatt--status"></a>
 ### Nested Schema for `status`

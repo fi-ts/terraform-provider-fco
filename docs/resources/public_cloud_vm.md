@@ -5,7 +5,7 @@ subcategory: ""
 description: |-
   Manages a public cloud VM on the fits.cloud platform.
   Only name and size can be changed after creation. size can only be upgraded (the new size must be greater than or equal to the current size); downgrades are rejected.
-  The updated_at attribute is managed automatically by the provider and is used for optimistic locking (CLIENT strategy). Can be imported as <project_uuid>/<uuid>.
+  Can be imported as <project_uuid>/<uuid>.
 ---
 
 # fco_public_cloud_vm (Resource)
@@ -14,7 +14,7 @@ Manages a public cloud VM on the fits.cloud platform.
 
 Only `name` and `size` can be changed after creation. `size` can only be upgraded (the new size must be greater than or equal to the current size); downgrades are rejected.
 
-The `updated_at` attribute is managed automatically by the provider and is used for optimistic locking (CLIENT strategy). Can be imported as `<project_uuid>/<uuid>`.
+Can be imported as `<project_uuid>/<uuid>`.
 
 ## Example Usage
 
@@ -62,7 +62,7 @@ output "vm_status" {
 
 - `status` (Attributes) The status of the public cloud VM. (see [below for nested schema](#nestedatt--status))
 - `tenant` (String) The tenant the public cloud VM belongs to.
-- `updated_at` (String) Server-side last-modified timestamp (RFC 3339). Managed automatically for optimistic locking.
+- `updated_at` (String) Server-side last-modified timestamp (RFC 3339).
 - `uuid` (String) The unique identifier (UUID) of the public cloud VM.
 
 <a id="nestedblock--timeouts"></a>

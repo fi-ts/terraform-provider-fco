@@ -19,6 +19,7 @@ var vmAttributeDescriptions = map[string]string{
 	"tenant":       "The tenant the public cloud VM belongs to.",
 	"project_uuid": "The UUID of the project the public cloud VM belongs to.",
 	"status":       "The status of the public cloud VM.",
+	"updated_at":   "Server-side last-modified timestamp (RFC 3339).",
 }
 
 // statusDescriptions holds the descriptions of the nested status attributes.
@@ -71,7 +72,7 @@ func publicCloudVMResourceAttributes() map[string]schema.Attribute {
 		},
 		"updated_at": schema.StringAttribute{
 			Computed:            true,
-			MarkdownDescription: shared.UpdatedAtDescription,
+			MarkdownDescription: vmAttributeDescriptions["updated_at"],
 		},
 	}
 }
@@ -131,7 +132,7 @@ func publicCloudVMDataSourceAttributes() map[string]dataschema.Attribute {
 	}
 	attrs["updated_at"] = dataschema.StringAttribute{
 		Computed:            true,
-		MarkdownDescription: shared.UpdatedAtDescription,
+		MarkdownDescription: vmAttributeDescriptions["updated_at"],
 	}
 
 	return attrs
